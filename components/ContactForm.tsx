@@ -1,32 +1,81 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import FormMascot from "@/components/mascot/FormMascot";
 
 export default function ContactForm() {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState<string>("");
+  const [privacyAccepted, setPrivacyAccepted] = useState<boolean>(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     subject: "",
     message: "",
+    website: "", // Honeypot anti-spam field
   });
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+    if (status === "error") {
+      setStatus("idle");
+      setErrorMessage("");
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setStatus("loading");
 
-    // Simulated submission (connect Server Actions or an email API route later)
-    setTimeout(() => {
+    if (!privacyAccepted) {
+      setStatus("error");
+      setErrorMessage("Please accept the privacy policy to send your message.");
+      return;
+    }
+
+    setStatus("loading");
+    setErrorMessage("");
+
+    const formattedMessage = formData.subject.trim()
+      ? `Subject: ${formData.subject.trim()}\n\n${formData.message.trim()}`
+      : formData.message.trim();
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          message: formattedMessage,
+          privacyAccepted,
+          website: formData.website,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        setStatus("error");
+        setErrorMessage(data.error || "Failed to send email. Please try again later.");
+        return;
+      }
+
       setStatus("success");
-      setFormData({ name: "", email: "", subject: "", message: "" });
-    }, 1200);
+      setFormData({
+        name: "",
+        email: "",
+        subject: "",
+        message: "",
+        website: "",
+      });
+      setPrivacyAccepted(false);
+    } catch {
+      setStatus("error");
+      setErrorMessage("Network error. Please check your connection and try again.");
+    }
   };
 
   return (
@@ -46,6 +95,7 @@ export default function ContactForm() {
               Thanks for reaching out. I&apos;ll get back to you as soon as possible.
             </p>
             <button
+              type="button"
               onClick={() => setStatus("idle")}
               className="mt-4 px-5 py-2.5 text-xs font-bold underline hover:opacity-80 transition-opacity cursor-pointer"
             >
@@ -53,7 +103,21 @@ export default function ContactForm() {
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+            {/* Hidden honeypot field to catch bots */}
+            <div className="hidden" aria-hidden="true">
+              <label htmlFor="website">Website</label>
+              <input
+                id="website"
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                value={formData.website}
+                onChange={handleChange}
+              />
+            </div>
+
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider mb-1">
@@ -114,6 +178,45 @@ export default function ContactForm() {
                 className="w-full p-3 rounded-xl border-2 border-current bg-black/5 light:bg-white/10 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-current resize-none transition-all placeholder:opacity-75 placeholder:text-current"
               ></textarea>
             </div>
+
+            {/* Privacy consent checkbox */}
+            <div className="pt-1">
+              <label className="flex items-start gap-3 text-xs sm:text-sm font-medium leading-snug cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  name="privacyAccepted"
+                  checked={privacyAccepted}
+                  onChange={(e) => {
+                    setPrivacyAccepted(e.target.checked);
+                    if (status === "error") {
+                      setStatus("idle");
+                      setErrorMessage("");
+                    }
+                  }}
+                  required
+                  className="mt-0.5 h-4 w-4 shrink-0 rounded border-2 border-current accent-[#13032b] light:accent-yellow-300 cursor-pointer"
+                />
+                <span>
+                  I have read and agree to the{" "}
+                  <Link
+                    href="/privacy"
+                    className="font-bold underline hover:opacity-80 transition-opacity"
+                  >
+                    Privacy Policy
+                  </Link>{" "}
+                  and consent to the processing of my personal data to reply to my inquiry. *
+                </span>
+              </label>
+            </div>
+
+            {status === "error" && errorMessage && (
+              <div
+                role="alert"
+                className="p-3.5 rounded-xl border-2 border-current bg-black/10 light:bg-white/10 text-xs sm:text-sm font-bold"
+              >
+                {errorMessage}
+              </div>
+            )}
 
             <button
               type="submit"

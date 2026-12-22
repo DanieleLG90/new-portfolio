@@ -51,7 +51,7 @@ export default function About() {
               </p>
             </div>
             <a 
-              href="/Daniele_Lorenzo_Giacomazzi_CV.pdf" 
+              href="/Curriculum Vitae - Daniele Lorenzo Giacomazzi.pdf" 
               target="_blank" 
               rel="noopener noreferrer"
               className="px-6 py-3.5 bg-[#13032b] text-yellow-300 light:bg-yellow-300 light:text-[#13032b] border-2 border-current rounded-xl font-black text-sm transition-all hover:-translate-y-0.5 active:scale-95 shadow-lg flex items-center gap-2 shrink-0 cursor-pointer"

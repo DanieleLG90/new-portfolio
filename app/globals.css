@@ -36,3 +36,19 @@ html.light body {
 .animate-hero-bounce {
   animation: heroBounce 2.2s ease-in-out infinite;
 }
+
+
+@keyframes slideInLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-80px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.80s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}

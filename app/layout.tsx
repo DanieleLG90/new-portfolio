@@ -6,42 +6,44 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: {
-    default: "Daniele Lorenzo Giacomazzi | Junior Front-End Developer",
+    default: "Daniele Lorenzo Giacomazzi | Freelance Web Developer",
     template: "%s | Daniele Lorenzo Giacomazzi",
   },
   description:
-    "Portfolio di Daniele Lorenzo Giacomazzi, Junior Front-End Developer specializzato in React, Next.js, TypeScript e Tailwind CSS.",
+    "Daniele Lorenzo Giacomazzi — freelance web developer full-stack based in Italy. I build fast, multilingual websites with React, Next.js, TypeScript and Tailwind CSS. Available for projects.",
   keywords: [
-    "Front-End Developer",
+    "Freelance Web Developer",
+    "Developer Full-Stack",
     "React Developer",
     "Next.js",
     "Tailwind CSS",
     "TypeScript",
-    "Web Developer Italia",
+    "wordpress",
+    "Web Developer Italy",
   ],
   authors: [{ name: "Daniele Lorenzo Giacomazzi" }],
   openGraph: {
-    title: "Daniele Lorenzo Giacomazzi | Junior Front-End Developer",
+    title: "Daniele Lorenzo Giacomazzi | Freelance Web Developer",
     description:
-      "Esplora i miei progetti front-end realizzati con React, Next.js, TypeScript e Tailwind CSS.",
-    url: "https://new-portfolio-1857ww9mn-danielelg90s-projects.vercel.app", // Aggiorneremo con il dominio personalizzato appena lo colleghiamo
-    siteName: "Portfolio Daniele Lorenzo Giacomazzi",
+      "Freelance web developer based in Italy. Fast, multilingual websites with React, Next.js, TypeScript and Tailwind CSS. Available for projects.",
+    url: "https://new-portfolio-dlg.vercel.app", // Aggiorna col dominio personalizzato appena lo colleghi
+    siteName: "Daniele Lorenzo Giacomazzi — Portfolio",
     images: [
       {
-        url: "/og-image.png", // Nome dell'immagine di anteprima per le condivisioni social
+        url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Daniele Lorenzo Giacomazzi Portfolio Preview",
+        alt: "Daniele Lorenzo Giacomazzi — Freelance Web Developer Portfolio",
       },
     ],
-    locale: "it_IT",
+    locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Daniele Lorenzo Giacomazzi | Junior Front-End Developer",
+    title: "Daniele Lorenzo Giacomazzi | Freelance Web Developer",
     description:
-      "Esplora i miei progetti front-end realizzati con React, Next.js, TypeScript e Tailwind CSS.",
+      "Freelance web developer based in Italy. Fast, multilingual websites with React, Next.js, TypeScript and Tailwind CSS.",
     images: ["/og-image.png"],
   },
   robots: {
@@ -49,6 +51,7 @@ export const metadata: Metadata = {
     follow: true,
   },
 };
+
 
 export default function RootLayout({
   children,

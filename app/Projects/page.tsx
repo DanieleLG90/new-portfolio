@@ -5,6 +5,7 @@ import { PROJECTS_DATA, Project } from "@/data/projects";
 import ProjectCard from "@/components/ProjectCard";
 import ProjectModal from "@/components/ProjectModal";
 import PeekMascot from "@/components/mascot/PeekMascot";
+import HowItStarted from "@/components/howItStarted";
 
 export default function ProjectsPage() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
@@ -31,6 +32,8 @@ export default function ProjectsPage() {
           />
         ))}
       </div>
+
+       <HowItStarted />
 
       {/* Finestra Modale / Pop-up dinamica */}
       <ProjectModal 

@@ -5,6 +5,8 @@
   --color-violet-bg: #13032b;
   --color-violet-card: #1d073e;
   --color-yellow-accent: #fde047; /* yellow-300 */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
 }
 
 /* Variante personalizzata per la modalità Light quando la classe .light è sul tag <html> */
@@ -15,6 +17,11 @@ body {
   background-color: var(--color-violet-bg);
   color: #fde047;
   transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  font-weight: 700;
 }
 
 /* Override quando la modalità LIGHT è attiva */

@@ -2,7 +2,20 @@ import "@/app/globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { Inter, Geist } from "next/font/google";
 import type { Metadata } from "next";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const geist = Geist({
+  subsets: ["latin"],
+  variable: "--font-geist",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: {
@@ -59,8 +72,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className="min-h-screen flex flex-col antialiased">
+    <html lang="en" className={`${inter.variable} ${geist.variable}`} suppressHydrationWarning>
+      <body className="min-h-screen flex flex-col antialiased font-sans">
         <ThemeProvider>
           
           <Header />
